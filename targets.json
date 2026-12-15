@@ -1,0 +1,4 @@
+{
+  "bucket": "prod-db-snapshots",
+  "max_age_hours": 24
+}
