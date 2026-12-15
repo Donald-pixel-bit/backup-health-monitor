@@ -1,0 +1,21 @@
+name: Nightly Backup Audit
+
+on:
+  schedule:
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+    inputs:
+      snapshot_age:
+        description: "Simulated snapshot age in hours"
+        required: true
+        default: "6"
+
+jobs:
+  audit-backup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate backup freshness
+        env:
+          SNAPSHOT_AGE: ${{ inputs.snapshot_age || '12' }}
+        run: python3 monitor.py
